@@ -43,6 +43,12 @@ dev = [
 meeting-entropy-pulse = "meeting_entropy_pulse.cli:main"
 meeting-entropy-pulse-mcp = "meeting_entropy_pulse.mcp_server:main"
 
+[project.urls]
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/meeting-entropy-pulse"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
+Issues = "https://github.com/skupriienko/meeting-entropy-pulse/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
