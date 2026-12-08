@@ -1,7 +1,7 @@
-"""Unit tests for meeting-entropy-pulse."""
+"""Unit tests for meetpulse."""
 from __future__ import annotations
 
-from meeting_entropy_pulse import (
+from meetpulse import (
     aggregate_blind_echo,
     audit_pulse_bundle,
     compute_brooks_overhead,

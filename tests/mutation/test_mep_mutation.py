@@ -1,7 +1,7 @@
-"""Mutation-killing boundary tests for meeting-entropy-pulse."""
+"""Mutation-killing boundary tests for meetpulse."""
 from __future__ import annotations
 
-from meeting_entropy_pulse import (
+from meetpulse import (
     aggregate_blind_echo,
     score_meeting_entropy,
     track_team_homeostasis,

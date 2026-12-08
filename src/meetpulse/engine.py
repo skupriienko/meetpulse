@@ -1,4 +1,4 @@
-"""Core meeting-entropy-pulse engine."""
+"""Core meetpulse engine."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

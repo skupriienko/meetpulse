@@ -4,7 +4,7 @@ from __future__ import annotations
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from meeting_entropy_pulse import (
+from meetpulse import (
     aggregate_blind_echo,
     score_meeting_entropy,
     track_team_homeostasis,

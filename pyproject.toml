@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "meeting-entropy-pulse"
-version = "1.0.0"
-description = "Zero-dependency meeting Shannon-entropy & Brooks/Metcalfe burn profiler, Blind-Echo anti-anchoring aggregator, and CUSUM/EWMA team confidence homeostasis tracker with Pure Safe Rust core, CLI, and MCP server."
+name = "meetpulse"
+version = "1.0.1"
+description = "Expose high-burn, agenda-free meetings, preserve dissenting estimates against anchoring, and catch team confidence drift early — zero-dependency Python + Pure Safe Rust."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -40,20 +40,22 @@ dev = [
 ]
 
 [project.scripts]
-meeting-entropy-pulse = "meeting_entropy_pulse.cli:main"
-meeting-entropy-pulse-mcp = "meeting_entropy_pulse.mcp_server:main"
+meetpulse = "meetpulse.cli:main"
+meetpulse-mcp = "meetpulse.mcp_server:main"
+meeting-entropy-pulse = "meetpulse.cli:main"
+meeting-entropy-pulse-mcp = "meetpulse.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/meeting-entropy-pulse"
+Repository = "https://github.com/skupriienko/meetpulse"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/meeting-entropy-pulse/issues"
+Issues = "https://github.com/skupriienko/meetpulse/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-meeting_entropy_pulse = ["py.typed"]
+meetpulse = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

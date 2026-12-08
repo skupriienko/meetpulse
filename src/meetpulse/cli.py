@@ -1,4 +1,4 @@
-"""Command-line interface for meeting-entropy-pulse (9 subcommands)."""
+"""Command-line interface for meetpulse (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -31,7 +31,7 @@ def _emit(data: Any, *, as_json: bool = True) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="meeting-entropy-pulse",
+        prog="meetpulse",
         description="Meeting Shannon-entropy profiler, Blind-Echo aggregator, and CUSUM/EWMA homeostasis tracker.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

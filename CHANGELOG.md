@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to `meetpulse` are documented in this file.
+
+## [1.0.1] - 2026-12-08
+
+- Renamed package from `meeting-entropy-pulse` (`meeting_entropy_pulse`) to `meetpulse` (`meetpulse`), keeping `meeting-entropy-pulse` and `meeting-entropy-pulse-mcp` CLI aliases.
+- Added runnable `examples/quickstart.py` and `docs/spec.md`.
+- Updated `README.md` with pain-first framing, technical architecture reference, and non-goals.
+
+## [1.0.0] - 2026-12-07
+
+- Initial release as `meeting-entropy-pulse` with Pure Safe Rust worker, Python fallback, CLI, and MCP server.

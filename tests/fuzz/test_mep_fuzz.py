@@ -4,8 +4,8 @@ from __future__ import annotations
 import io
 import json
 
-from meeting_entropy_pulse.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
-from meeting_entropy_pulse.rust_core.fallback import (
+from meetpulse.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from meetpulse.rust_core.fallback import (
     aggregate_blind_echo,
     score_meeting_entropy,
     track_team_homeostasis,
