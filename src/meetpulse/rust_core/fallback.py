@@ -1,4 +1,5 @@
 """Pure-Python fallback algorithms with exact parity to meeting-entropy-worker."""
+
 from __future__ import annotations
 
 import math
@@ -38,7 +39,11 @@ def score_meeting_entropy(meetings: Sequence[Any]) -> dict[str, Any]:
 
         raw_shares = item.get("topic_shares")
         if isinstance(raw_shares, Sequence) and not isinstance(raw_shares, (str, bytes)):
-            vals = [float(x) for x in raw_shares if isinstance(x, (int, float)) and not isinstance(x, bool) and float(x) > 0.0]
+            vals = [
+                float(x)
+                for x in raw_shares
+                if isinstance(x, (int, float)) and not isinstance(x, bool) and float(x) > 0.0
+            ]
             total_s = sum(vals)
             if total_s > 0.0:
                 shannon = sum(-(v / total_s) * math.log2(v / total_s) for v in vals)
@@ -50,7 +55,11 @@ def score_meeting_entropy(meetings: Sequence[Any]) -> dict[str, Any]:
         brooks = n * (n - 1) // 2 if n > 1 else 0
         max_channels = max(max_channels, brooks)
         burn_usd = _round4(n * (duration_min / 60.0) * rate)
-        penalty = (25.0 if not has_agenda else 0.0) + (20.0 if not has_owner else 0.0) + min(30.0, brooks * 0.5)
+        penalty = (
+            (25.0 if not has_agenda else 0.0)
+            + (20.0 if not has_owner else 0.0)
+            + min(30.0, brooks * 0.5)
+        )
         entropy_score = _round4(min(100.0, shannon * 15.0 + penalty))
 
         if entropy_score >= 70.0:
@@ -125,7 +134,9 @@ def aggregate_blind_echo(
 
     mean = sum(v for v, _ in items) / n
     sorted_vals = sorted(v for v, _ in items)
-    median = sorted_vals[n // 2] if n % 2 == 1 else (sorted_vals[n // 2 - 1] + sorted_vals[n // 2]) / 2.0
+    median = (
+        sorted_vals[n // 2] if n % 2 == 1 else (sorted_vals[n // 2 - 1] + sorted_vals[n // 2]) / 2.0
+    )
     var = sum((v - mean) ** 2 for v, _ in items) / n
     std_dev = math.sqrt(var)
     cv = _round4(std_dev / abs(mean)) if abs(mean) > 1e-9 else 0.0
@@ -135,7 +146,9 @@ def aggregate_blind_echo(
         for v, rat in items:
             z = abs(v - mean) / std_dev
             if z >= z_thresh:
-                minority_views.append({"value": _round4(v), "z_score": _round4(z), "rationale": rat})
+                minority_views.append(
+                    {"value": _round4(v), "z_score": _round4(z), "rationale": rat}
+                )
 
     if cv >= 0.4:
         anchoring_risk = "high"

@@ -1,4 +1,5 @@
 """Zero-dependency meeting entropy profiler and team homeostasis tracker with Pure Safe Rust core."""
+
 from __future__ import annotations
 
 from .engine import (

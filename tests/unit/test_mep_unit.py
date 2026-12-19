@@ -1,4 +1,5 @@
 """Unit tests for meetpulse."""
+
 from __future__ import annotations
 
 from meetpulse import (
@@ -45,7 +46,9 @@ def test_aggregate_blind_echo_preserves_minority() -> None:
 
 
 def test_track_team_homeostasis_detects_drift() -> None:
-    res = track_team_homeostasis([8.0, 7.5, 5.0, 4.0, 3.5], target=8.0, cusum_threshold=3.0, backend="python")
+    res = track_team_homeostasis(
+        [8.0, 7.5, 5.0, 4.0, 3.5], target=8.0, cusum_threshold=3.0, backend="python"
+    )
     assert res["status"] == "drift_detected"
     assert res["drift_count"] >= 1
     assert res["drift_events"][0]["direction"] == "down"

@@ -1,4 +1,5 @@
 """Command-line interface for meetpulse (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -36,7 +37,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_ent = sub.add_parser("entropy", help="Score meeting Shannon entropy, Brooks channels, and $ burn")
+    p_ent = sub.add_parser(
+        "entropy", help="Score meeting Shannon entropy, Brooks channels, and $ burn"
+    )
     p_ent.add_argument("input_json", type=Path)
     p_ent.add_argument("--json", action="store_true")
 
@@ -55,7 +58,9 @@ def main(argv: list[str] | None = None) -> int:
     p_aud.add_argument("input_json", type=Path)
     p_aud.add_argument("--json", action="store_true")
 
-    p_brk = sub.add_parser("brooks", help="Compute Brooks/Metcalfe N*(N-1)/2 channels and hourly burn")
+    p_brk = sub.add_parser(
+        "brooks", help="Compute Brooks/Metcalfe N*(N-1)/2 channels and hourly burn"
+    )
     p_brk.add_argument("attendees", type=int)
     p_brk.add_argument("--rate", type=float, default=125.0)
     p_brk.add_argument("--json", action="store_true")
@@ -64,7 +69,9 @@ def main(argv: list[str] | None = None) -> int:
     p_ps.add_argument("input_json", type=Path)
     p_ps.add_argument("--json", action="store_true")
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or Commercial license token")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or Commercial license token"
+    )
     p_lic.add_argument("--token", default=None)
     p_lic.add_argument("--json", action="store_true")
 
@@ -83,14 +90,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "blind-echo":
         payload = _read_json_input(args.input_json)
         estimates = payload["estimates"] if isinstance(payload, dict) else payload
-        z_t = float(payload.get("minority_z_threshold", args.z_threshold)) if isinstance(payload, dict) else args.z_threshold
+        z_t = (
+            float(payload.get("minority_z_threshold", args.z_threshold))
+            if isinstance(payload, dict)
+            else args.z_threshold
+        )
         _emit(aggregate_blind_echo(estimates, minority_z_threshold=z_t), as_json=True)
         return 0
     if args.command == "homeostasis":
         payload = _read_json_input(args.input_json)
         pulses = payload["pulses"] if isinstance(payload, dict) else payload
         tgt = payload.get("target", args.target) if isinstance(payload, dict) else args.target
-        c_t = float(payload.get("cusum_threshold", args.cusum_threshold)) if isinstance(payload, dict) else args.cusum_threshold
+        c_t = (
+            float(payload.get("cusum_threshold", args.cusum_threshold))
+            if isinstance(payload, dict)
+            else args.cusum_threshold
+        )
         _emit(track_team_homeostasis(pulses, target=tgt, cusum_threshold=c_t), as_json=True)
         return 0
     if args.command == "audit":

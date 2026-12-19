@@ -1,4 +1,5 @@
 """Integration tests for CLI (9 commands), MCP server (8 tools), and Rust worker."""
+
 from __future__ import annotations
 
 import json
@@ -14,7 +15,9 @@ def test_rust_worker_binary_is_available() -> None:
 
 def test_cli_all_commands(tmp_path: Path) -> None:
     m_file = tmp_path / "meetings.json"
-    m_file.write_text(json.dumps({"meetings": [{"meeting_id": "m1", "attendees": 5}]}), encoding="utf-8")
+    m_file.write_text(
+        json.dumps({"meetings": [{"meeting_id": "m1", "attendees": 5}]}), encoding="utf-8"
+    )
     assert cli.main(["entropy", str(m_file), "--json"]) == 0
 
     e_file = tmp_path / "echo.json"

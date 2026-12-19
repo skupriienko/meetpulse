@@ -1,4 +1,5 @@
 """Runnable quickstart for meetpulse."""
+
 from __future__ import annotations
 
 from meetpulse import (
@@ -9,16 +10,18 @@ from meetpulse import (
 
 
 def main() -> None:
-    entropy = score_meeting_entropy([
-        {
-            "meeting_id": "sync-1",
-            "attendees": 8,
-            "duration_minutes": 60.0,
-            "hourly_rate_usd": 100.0,
-            "has_agenda": False,
-            "has_owner": False,
-        }
-    ])
+    entropy = score_meeting_entropy(
+        [
+            {
+                "meeting_id": "sync-1",
+                "attendees": 8,
+                "duration_minutes": 60.0,
+                "hourly_rate_usd": 100.0,
+                "has_agenda": False,
+                "has_owner": False,
+            }
+        ]
+    )
     print("Meeting status:", entropy["status"], "burn_usd:", entropy["total_burn_usd"])
 
     echo = aggregate_blind_echo(

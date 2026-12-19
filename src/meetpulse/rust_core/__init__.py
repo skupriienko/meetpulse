@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -92,9 +93,20 @@ def track_team_homeostasis_raw(
 def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
     iters = max(1, min(int(iterations), 5000))
     meetings = [
-        {"meeting_id": "m1", "attendees": 8, "duration_minutes": 60, "hourly_rate_usd": 100, "has_agenda": False, "has_owner": False}
+        {
+            "meeting_id": "m1",
+            "attendees": 8,
+            "duration_minutes": 60,
+            "hourly_rate_usd": 100,
+            "has_agenda": False,
+            "has_owner": False,
+        }
     ]
-    estimates = [{"value": 5, "rationale": "a"}, {"value": 5, "rationale": "b"}, {"value": 30, "rationale": "risk"}]
+    estimates = [
+        {"value": 5, "rationale": "a"},
+        {"value": 5, "rationale": "b"},
+        {"value": 30, "rationale": "risk"},
+    ]
     pulses = [8.0, 7.5, 5.0, 4.0, 3.5]
 
     t0 = time.perf_counter()

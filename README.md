@@ -33,10 +33,18 @@ Legacy alias `meeting-entropy-pulse` is also installed.
 ```python
 from meetpulse import score_meeting_entropy
 
-res = score_meeting_entropy([{
-    "meeting_id": "sync-1", "attendees": 8, "duration_minutes": 60.0,
-    "hourly_rate_usd": 100.0, "has_agenda": False, "has_owner": False,
-}])
+res = score_meeting_entropy(
+    [
+        {
+            "meeting_id": "sync-1",
+            "attendees": 8,
+            "duration_minutes": 60.0,
+            "hourly_rate_usd": 100.0,
+            "has_agenda": False,
+            "has_owner": False,
+        }
+    ]
+)
 print(res["status"], res["total_burn_usd"])
 ```
 

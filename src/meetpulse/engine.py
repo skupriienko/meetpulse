@@ -1,4 +1,5 @@
 """Core meetpulse engine."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -79,10 +80,7 @@ def audit_pulse_bundle(bundle: Mapping[str, Any], *, backend: str = "auto") -> d
         cusum_threshold=float(bundle.get("cusum_threshold", 3.0)),
         backend=backend,
     )
-    healthy = (
-        entropy["status"] == "healthy"
-        and homeostasis["status"] == "homeostatic"
-    )
+    healthy = entropy["status"] == "healthy" and homeostasis["status"] == "homeostatic"
     return {
         "overall_healthy": healthy,
         "entropy": entropy,
