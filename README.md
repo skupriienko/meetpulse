@@ -4,7 +4,7 @@
 
 Expose high-burn, agenda-free meetings, preserve dissenting estimates against anchoring, and catch team confidence drift early — zero-dependency Python with a Pure Safe Rust core.
 
-## Why It Exists
+## The Problem Meeting Burn, Anchoring & Confidence Drift
 
 Recurring syncs quietly burn engineering budgets as attendee counts grow quadratically (`n*(n-1)/2` Brooks channels), while loud first-anchors erase dissenting risk estimates and gradual morale drops go unnoticed until attrition hits. `meetpulse` quantifies meeting burn, isolates minority rationales via Blind-Echo aggregation, and tracks CUSUM/EWMA homeostasis locally with zero external dependencies.
 
@@ -18,6 +18,8 @@ cargo build --manifest-path rust/Cargo.toml --release
 ```
 
 ## Quickstart
+
+Deterministic `meetpulse` workflows and examples for **Quickstart** are documented below.
 
 ### CLI
 
@@ -67,6 +69,17 @@ See [examples/quickstart.py](examples/quickstart.py) for a full runnable example
 
 - **`engine.py` & `rust_core/` (`meeting_entropy_core`)**: Brooks/Metcalfe channel & dollar-burn profiler, Blind-Echo minority-preserving estimator, and CUSUM/EWMA confidence drift tracker. Runs in Pure Safe Rust (`#![forbid(unsafe_code)]`) with exact pure-Python fallback parity.
 - **`cli.py` & `mcp_server.py`**: Deterministic CLI and stdio JSON-RPC 2.0 MCP server (`2026-07-28`) with zero external network calls.
+
+## Competitive Comparison Matrix
+
+| Capability | `meetpulse` | Calendar Analytics SaaS | Survey Tools |
+| :--- | :--- | :--- | :--- |
+| Brooks/Metcalfe burn profiling | Yes (Pure Safe Rust) | Paid SaaS | No |
+| Blind-Echo minority preservation | Yes | No | Averaged out |
+| CUSUM/EWMA drift detection | Yes | Basic trends | Lagging |
+| Local zero-egress MCP | Yes (`meetpulse-mcp`) | Cloud telemetry | Cloud |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## When NOT to Use
 
