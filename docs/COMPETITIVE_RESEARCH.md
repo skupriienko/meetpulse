@@ -1,90 +1,131 @@
-# Competitive Research: `meetpulse`
+# meetpulse — Competitive Research (2024–2026)
 
 ## Executive Summary
 
-Teams adopting automated verification and structured diagnostics face a recurring trade-off between heavyweight SaaS/cloud platforms, brittle ad-hoc scripts, and non-deterministic LLM prompts. `meetpulse` fills the **local-first, zero-egress, deterministic CLI + Python API + Stdio MCP** niche so engineers can run repeatable checks inside CI/CD pipelines and AI agent workflows with zero vendor lock-in.
+Engineering organizations looking to quantify meeting overhead and protect team focus typically choose among **real-time meeting cost calculators** (`Data-Forge-Solutions/meeting_cost_tracker`, `olpeh/meeting-price-calculator`, `jdouty/meeting-cost-calculator`), **hosted calendar-analytics platforms**, or **pulse survey tools**. Cost calculators track live ticking dollar totals without agenda hygiene, minority-estimate preservation, or statistical drift detection, while hosted SaaS analytics require uploading sensitive calendar metadata to third-party clouds. `meetpulse` (`v1.0.2`) fills the **zero-egress, local Python + Pure Safe Rust niche** combining Brooks/Metcalfe burn profiling, Blind-Echo minority preservation, and CUSUM/EWMA drift detection with a `2026-07-28` stdio MCP server.
 
-## Key Research Findings (Cited)
+## Key Research & Ecosystem Findings (Cited)
 
-1. **Zero-toolchain CLI distribution accelerates adoption.** Projects like `astral-sh/uv` and `astral-sh/ruff` prove that fast, self-contained local CLIs with drop-in ergonomics dramatically outperform multi-service developer tools ([astral-sh/uv](https://github.com/astral-sh/uv), [astral-sh/ruff](https://github.com/astral-sh/ruff)).
-2. **Rust core + Python interface sets the performance benchmark.** `PyO3/pyo3` and `pydantic/pydantic-core` demonstrate that pairing safe native acceleration with typed Python APIs preserves developer ergonomics while eliminating runtime bloat ([PyO3/pyo3](https://github.com/PyO3/pyo3), [pydantic/pydantic-core](https://github.com/pydantic/pydantic-core)).
-3. **Model Context Protocol (MCP) is the standard agent tool layer.** Official Python SDK patterns (`modelcontextprotocol/python-sdk` and FastMCP) establish Stdio JSON-RPC 2.0 as the lowest-friction integration surface for local AI coding agents ([modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk), [FastMCP](https://gofastmcp.com/)).
-4. **Deterministic gates outperform raw LLM scoring in CI.** Unlike stochastic prompt-based checks, stateful and deterministic graph/rule engines (`langchain-ai/langgraph` orchestration philosophy) provide repeatable audit trails and predictable exit codes ([langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)).
-5. **Reader-first documentation lowers onboarding time.** Top-starred repositories follow `standard-readme` structure with concise value propositions, badges, and copy-pasteable quickstarts ([standard-readme](https://github.com/standard-readme/standard-readme), [badges/shields](https://github.com/badges/shields)).
+1. **Real-Time Terminal Cost Trackers (`Data-Forge-Solutions/meeting_cost_tracker`):** Rust TUI tracker estimating live meeting cost from salary categories and elapsed time with TOML persistence (<https://github.com/Data-Forge-Solutions/meeting_cost_tracker>).
+2. **Web-Based Meeting Price Calculators (`olpeh/meeting-price-calculator`, `jdouty/meeting-cost-calculator`):** Lightweight TypeScript/web utilities illustrating role-based meeting spend in real time (<https://github.com/olpeh/meeting-price-calculator>, <https://github.com/jdouty/meeting-cost-calculator>).
+3. **Brooks's Law Quadratic Communication Channels:** As meeting headcount `n` grows, pairwise communication paths scale as `n*(n-1)/2`, rapidly diluting agenda clarity and decision velocity.
+4. **Anchoring Bias in Group Estimation:** Unstructured live discussions allow the first loud estimate to anchor the room and silence minority risk signals; Blind-Echo aggregation preserves dissenting rationales explicitly.
+5. **CUSUM & EWMA Statistical Process Control:** Cumulative Sum (CUSUM) and Exponentially Weighted Moving Average (EWMA) charts detect small, persistent downward shifts in team confidence much earlier than lagging quarterly surveys.
+6. **Zero-Egress Privacy for Calendar & Team Metrics:** Local execution with zero network calls prevents exposing sensitive organizational structure, salaries, or morale time series to external vendors.
 
-## Competitor Profiles
+## Competitor & Adjacent Ecosystem Profiles
 
-### 1. Generic Cloud LLM APIs & Prompt Wrappers
-- **Strengths:** Broad natural-language flexibility and zero domain modeling upfront.
-- **Limitations:** Non-deterministic outputs, ongoing per-token cost, rate limits, and outbound data egress that violates strict air-gapped or privacy policies.
+### 1. `Data-Forge-Solutions/meeting_cost_tracker`
+- **Stack:** Rust terminal UI (TUI) with TOML attendee/category persistence.
+- **Strengths:** Crisp real-time cost tracking during live calls, fast native Rust execution, local-first privacy.
+- **Weaknesses:** Focuses on live ticking dollar totals; does not model Brooks channel scaling, Blind-Echo minority preservation, CUSUM/EWMA drift, or expose a stdio MCP server.
 
-### 2. Enterprise SaaS Analytics & Workflow Suites
-- **Strengths:** Managed dashboards, SSO/RBAC, team-wide historical reporting, and native Slack/Jira connectors.
-- **Limitations:** Subscription cost, cloud telemetry requirements, slow customization, and limited suitability as lightweight pre-commit or MCP gates.
+### 2. `olpeh/meeting-price-calculator` & `jdouty/meeting-cost-calculator`
+- **Stack:** Lightweight browser/TypeScript web calculators.
+- **Strengths:** Zero-install visual awareness for ad-hoc team demos of meeting expense.
+- **Weaknesses:** Interactive single-meeting calculators rather than batch CI/CD analyzers with Python SDK, Rust core, or drift tracking.
 
-### 3. Heavyweight Python ML / Data-Science Stacks
-- **Strengths:** Rich ecosystem for neural embeddings, statistical modeling, and distributed compute (`ray-project/ray`).
-- **Limitations:** Large dependency trees, slow cold-start in CI runners, and operational complexity disproportionate to focused deterministic checks.
+### 3. Hosted Calendar-Analytics Platforms
+- **Stack:** Cloud SaaS integrating with Google Workspace / Microsoft Graph APIs.
+- **Strengths:** Automated organization-wide calendar ingestion, focus-time heatmaps, and executive dashboards.
+- **Weaknesses:** Cloud data egress of internal calendar graphs, recurring per-seat licensing, and no Blind-Echo or CUSUM/EWMA primitives.
 
-### 4. Ad-Hoc Internal Scripts & Spreadsheets
-- **Strengths:** Fast to prototype for a single team or one-off analysis.
-- **Limitations:** Undocumented edge cases, no shared typed contract, fragile error handling, and no standard MCP/CLI interface for agentic reuse.
+### 4. Periodic Pulse Survey Platforms
+- **Stack:** Hosted HR/engagement survey tools.
+- **Strengths:** Captures qualitative feedback and long-term longitudinal benchmarks across departments.
+- **Weaknesses:** Lagging indicators (monthly/quarterly), averages out minority dissenting estimates, and introduces survey fatigue.
 
-### 5. Plugin Microkernels (`pytest-dev/pluggy` Pattern)
-- **Strengths:** Clean separation between core hooks and domain extensions ([pytest-dev/pluggy](https://github.com/pytest-dev/pluggy)).
-- **Limitations:** Provides extension plumbing rather than ready-to-run domain engines.
+## Competitive Comparison Matrix (8 Dimensions)
 
-## Competitive Comparison Matrix
+| Dimension | `meetpulse` | `meeting_cost_tracker` | Web Calculators | Calendar Analytics | Survey Tools |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Runtime Footprint** | Zero deps (Python + Rust) | Rust TUI binary | Browser JS | Cloud SaaS | Cloud SaaS |
+| **2. Offline Privacy (Zero Egress)** | 100% local | 100% local | Local browser | Cloud upload | Cloud upload |
+| **3. Brooks `n*(n-1)/2` + Burn** | Built-in (`score_meeting_entropy`) | Cost only | Cost only | Time/cost | None |
+| **4. Blind-Echo Minority Preservation** | Built-in | None | None | None | Averaged out |
+| **5. CUSUM / EWMA Drift Detection** | Built-in | None | None | Basic trends | Lagging |
+| **6. Automated Google/MS Graph Sync** | No (JSON input) | No | No | Native | Native |
+| **7. Live Ticking Call TUI** | No (batch/API) | Native | Native | Dashboard | No |
+| **8. Built-In Stdio MCP Server** | Native (`2026-07-28`) | None | None | None | None |
 
-| Dimension | `meetpulse` | Cloud LLM Prompts | Enterprise SaaS | Ad-Hoc Scripts | Heavy ML Stack | Plugin Microkernel |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Determinism** | Exact (100%) | Low (stochastic) | High | Medium | Medium | N/A (framework) |
-| **Zero-Egress / Local-First** | Yes | No (API egress) | No (cloud) | Yes | Usually | Yes |
-| **Runtime Dependencies** | Minimal / Zero | SDK + Network | Hosted | Varies | Heavy | Minimal |
-| **CI/CD Exit-Code Gate** | Native | Fragile | Webhook/API | Manual | Slow | Via plugins |
-| **Stdio MCP Tooling** | Native | External wrapper | Rare | None | Custom | Custom |
-| **Cold-Start Speed** | Instant (`<10 ms`) | Network-bound | N/A | Fast | Slow | Fast |
-| **Maintenance Burden** | Low | Prompt drift | Vendor lock-in | High | High | Low |
-| **Air-Gapped Ready** | Yes | No | No | Yes | Partial | Yes |
+## When Competitors Are Strictly Superior
 
-## When to Choose Competitors Instead
+- **Choose `Data-Forge-Solutions/meeting_cost_tracker`** when you want an interactive live Rust TUI ticking clock displaying meeting spend during a call.
+- **Choose `olpeh/meeting-price-calculator` or `jdouty/meeting-cost-calculator`** for quick, zero-install browser demos of meeting cost.
+- **Choose hosted calendar-analytics platforms** when leadership needs automated Google Calendar / Microsoft Graph ingestion and company-wide dashboards.
+- **Choose pulse survey platforms** when collecting open-ended qualitative employee feedback across large organizations.
 
-- Choose **Cloud LLM APIs** when you need open-ended prose generation, creative synthesis, or fuzzy classification over unconstrained natural language where determinism is not required.
-- Choose **Enterprise SaaS suites** when your primary need is cross-org dashboards, SSO/RBAC governance, or managed integrations with external ticketing/HR systems.
-- Choose **Heavy ML / distributed compute stacks** (e.g., [ray-project/ray](https://github.com/ray-project/ray)) when operating on multi-gigabyte corpora or training custom neural models.
-- Choose **Ad-hoc scripts** only for disposable one-off explorations that will never enter CI/CD or be called by an automated agent.
+## Architectural Deep-Dive: Three Signals Beyond Simple Dollar Burn
 
-## Verified Primary Sources
+Simple `attendees * duration * rate` calculators miss the organizational mechanics behind wasted meetings:
+1. **Quadratic Entropy (`n*(n-1)/2`):** An 8-person sync carries `28` pairwise channels—missing `has_agenda` or `has_owner` multiplies coordination waste.
+2. **Blind-Echo Dissent Preservation:** Surfaces minority risk estimates separately instead of letting loud first-anchors dominate the mean.
+3. **CUSUM/EWMA Homeostasis:** Detects subtle, persistent downward drift in team confidence weeks before quarterly surveys reflect attrition risk.
 
-1. `astral-sh/uv` — https://github.com/astral-sh/uv
-2. `astral-sh/ruff` — https://github.com/astral-sh/ruff
-3. `PyO3/pyo3` — https://github.com/PyO3/pyo3
-4. `pydantic/pydantic-core` — https://github.com/pydantic/pydantic-core
-5. `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-6. `FastMCP` — https://gofastmcp.com/
-7. `langchain-ai/langgraph` — https://github.com/langchain-ai/langgraph
-8. `ray-project/ray` — https://github.com/ray-project/ray
-9. `pytest-dev/pluggy` — https://github.com/pytest-dev/pluggy
-10. `standard-readme/standard-readme` — https://github.com/standard-readme/standard-readme
-11. `badges/shields` — https://github.com/badges/shields
+## Threat Model & Non-Goals
 
-## Evaluation & Adoption Rubric
+- **In Scope:** Meeting-level Brooks channel and synthetic burn profiling, agenda/owner hygiene flags, Blind-Echo minority estimate preservation, and CUSUM/EWMA team confidence drift detection.
+- **Out of Scope:** Individual employee surveillance or ranking, accounting-grade payroll calculations, and live Google/Microsoft Calendar OAuth syncing.
 
-| Criterion | Question to Ask Before Adopting `meetpulse` | Expected Outcome |
-| :--- | :--- | :--- |
-| **Determinism** | Does this check run in CI or automated agent loops? | Same input always produces identical output |
-| **Data Privacy** | Can payloads leave the local workstation or VPC? | No — zero egress required |
-| **Latency Budget** | Is sub-second feedback required on every PR/commit? | Yes — lightweight local execution |
-| **Agent Integration** | Do coding agents need structured JSON-RPC tool access? | Yes — native Stdio MCP server |
-| **Maintainability** | Does the team want minimal runtime dependencies? | Yes — zero/minimal dependency footprint |
+## Adoption & Integration Checklist
 
-## Migration Path from Alternatives
+1. Install `meetpulse` (`pip install "git+https://github.com/skupriienko/meetpulse.git"`, zero runtime deps).
+2. Optionally build the Pure Safe Rust worker (`cargo build --manifest-path rust/Cargo.toml --release`).
+3. Run `python examples/quickstart.py` and `meetpulse benchmark` to verify local Rust/Python parity.
+4. Feed anonymized meeting-level JSON snapshots into `score_meeting_entropy()`.
+5. Track weekly team-level confidence series through CUSUM/EWMA drift detection.
+6. Register `meetpulse-mcp` (`MCP 2026-07-28`) for AI engineering-ops agents.
 
-1. **Baseline Run:** Invoke `meetpulse` locally alongside your existing script or checklist and compare findings.
-2. **Warn-Only CI Gate:** Add `meetpulse` as a non-blocking step in GitHub Actions to measure signal-to-noise ratio.
-3. **Enforcing Gate:** Flip to blocking exit codes once baseline rules and thresholds match team conventions.
-4. **MCP Integration:** Register `meetpulse-mcp` in your local agent configuration so assistants validate inputs before opening PRs.
+## Frequently Asked Architectural Questions
 
-## Methodology Note
+- **Should `meetpulse` be used to rank individual employees?** No. It strictly aggregates meeting-level and team-level signals.
+- **Are `hourly_rate_usd` burn figures accounting-grade?** No. They are synthetic planning estimates for comparing recurring sync load.
+- **Is Rust required?** No. `rust/src/` accelerates computation when built, while pure Python serves as an exact-parity fallback.
+- **Are legacy CLI aliases still supported?** Yes—both `meeting-entropy-pulse` and `meeting-entropy-pulse-mcp` remain installed.
+- **What MCP protocol version is supported?** `meetpulse-mcp` implements stdio JSON-RPC 2.0 (`2026-07-28`) with zero external network calls.
 
-Competitive comparisons reflect publicly documented capabilities and architectural patterns verified during Stage 1 portfolio research (`2024–2026`). Star counts, licenses, and repository links are subject to upstream evolution. Always re-verify upstream releases before making long-term procurement decisions.
+## Research Limitations & Future Work
+
+- **Calendar ICS Import Helpers:** Optional offline `.ics` parsing would reduce manual JSON preparation without adding OAuth cloud egress.
+- **Agenda Quality Heuristics:** Extending boolean `has_agenda` to check for explicit timeboxes and decision criteria.
+- **Visualization Export:** Generating lightweight SVG CUSUM/EWMA control charts directly from pure stdlib.
+- **Multi-Currency Rate Tables:** Supporting synthetic EUR/GBP/USD blended rate presets for global engineering teams.
+
+## Evidence Notes & Methodology
+
+- Open-source calculator references cite public GitHub repositories (`Data-Forge-Solutions/meeting_cost_tracker`, `olpeh/meeting-price-calculator`, `jdouty/meeting-cost-calculator`).
+- Local API symbols and CLI aliases match `src/meetpulse/` and `pyproject.toml` (`v1.0.2`).
+- No speculative productivity gains or unverified vendor pricing metrics are claimed.
+
+## Verified Primary Sources (2024–2026)
+
+1. **`Data-Forge-Solutions/meeting_cost_tracker`** (Rust TUI meeting cost tracker) — <https://github.com/Data-Forge-Solutions/meeting_cost_tracker>
+2. **`olpeh/meeting-price-calculator`** (TypeScript meeting price calculator) — <https://github.com/olpeh/meeting-price-calculator>
+3. **`jdouty/meeting-cost-calculator`** (Web meeting cost estimator) — <https://github.com/jdouty/meeting-cost-calculator>
+4. **Brooks's Law** (Communication channels `n*(n-1)/2`) — <https://en.wikipedia.org/wiki/Brooks%27s_law>
+5. **CUSUM Control Chart** (Statistical drift detection) — <https://en.wikipedia.org/wiki/CUSUM>
+6. **Model Context Protocol (MCP)** — <https://modelcontextprotocol.io/>
+
+## Meeting-Cost Formula Comparison
+
+| Tool | Cost Formula | Channel Entropy | Minority Dissent | Confidence Drift |
+| :--- | :--- | :---: | :---: | :---: |
+| **`meetpulse`** | `attendees * duration * rate` | `n*(n-1)/2` Brooks | Blind-Echo | CUSUM / EWMA |
+| **`meeting_cost_tracker`** | Live elapsed timer * salaries | None | None | None |
+| **`meeting-price-calculator`** | Tiered role rates * timer | None | None | None |
+| **Calendar Analytics** | Duration * headcount | Time-in-sync % | None | Trendline |
+
+## Recommended Meeting Hygiene Cadence
+
+- **Before Recurring Sync:** Verify `has_agenda = True` and `has_owner = True` before inviting `>=6` attendees.
+- **During Risk Reviews:** Collect independent estimates via Blind-Echo before discussing numbers aloud to prevent anchoring.
+- **Weekly Retrospectives:** Plot team-level confidence snapshots through CUSUM/EWMA to catch drift early without individual surveillance.
+- **Quarterly Pruning:** Rank recurring series by `total_burn_usd` and convert high-channel, low-decision syncs into async memos.
+
+## Related Documentation
+
+- [README.md](../README.md) — Overview, Quickstart, CLI, SDK, and MCP configuration
+- [ARCHITECTURE.md](ARCHITECTURE.md) — System topology, module breakdown, and AIAG-VDA FMEA
+- [LICENSE](../LICENSE) — Apache-2.0 license terms
+- [examples/quickstart.py](../examples/quickstart.py) — Runnable quickstart script
+- [pyproject.toml](../pyproject.toml) — Package metadata, CLI aliases, and quality checks
